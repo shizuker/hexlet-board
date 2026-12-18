@@ -1,0 +1,49 @@
+:root {
+  color-scheme: light;
+  --page: #edf0f5;
+  --panel: #fff;
+  --column: #e2e8f1;
+  --line: #bbc7d7;
+  --text: #192437;
+  --link: #1b55a5;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #18212d;
+  --panel: #232f40;
+  --column: #2a384c;
+  --line: #55677e;
+  --text: #e9eff8;
+  --link: #a9cbff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 16px system-ui, sans-serif; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; background: var(--panel); border-bottom: 1px solid var(--line); }
+header a { font-weight: 700; }
+main { padding: 20px; }
+a { color: var(--link); }
+h1 { margin: 0 0 16px; }
+h2 { font-size: 19px; margin: 0 0 12px; }
+button, input { font: inherit; padding: 6px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--text); }
+button { cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.controls { margin-bottom: 12px; }
+.board-list { max-width: 720px; padding: 0; }
+.board-list li { display: flex; align-items: center; flex-wrap: wrap; padding: 10px 0; gap: 8px; border-bottom: 1px solid var(--line); }
+.board-list li a { flex: 1; min-width: 140px; }
+.columns { display: flex; align-items: flex-start; gap: 12px; overflow-x: auto; padding: 4px; }
+.column { flex: 0 0 min(340px, 85vw); min-width: 0; background: var(--column); padding: 12px; border-radius: 10px; }
+.column .row button { font-size: 13px; }
+.viewport { height: 390px; margin-top: 10px; overflow-y: auto; overscroll-behavior: contain; }
+.track { position: relative; }
+.empty { padding: 8px; }
+.card-slot { position: absolute; width: 100%; height: 78px; padding: 4px; }
+.card { display: grid; width: 100%; height: 100%; text-align: left; cursor: grab; }
+.card strong, .card span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card span { font-size: 13px; color: var(--link); }
+.backdrop { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; background: #0008; }
+.dialog { width: min(100%, 440px); background: var(--panel); border-radius: 10px; padding: 20px; }
+.dialog label { display: grid; gap: 4px; margin-bottom: 12px; }
+.toast { position: fixed; bottom: 20px; right: 20px; padding: 12px 16px; color: white; background: #952b29; border-radius: 8px; }
